@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will Clicks Photos</title>
+<link rel="icon" href="images/camera1.png">
+<meta name="description" content="Will Clicks Photos - Capturing beautiful moments of people, animals, cars, and planes. Professional photography services available for hire.">
+<meta name="keywords" content="photography, portfolio, portraits, animal photography, car photography, plane photography, willclicksphotos">
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Section Styling */
+section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+/* About Section */
+#about {
+    background: #333;
+    color: #f4f4f4; /* Text color for the About section */
+    padding: 60px 20px;
+}
+
+#about h2 {
+    color: #fff; /* White color for the About section heading */
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+
+#about p {
+    color: #ddd; /* Light gray color for the paragraph text */
+    font-size: 1.3em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+
+/* Hero Section - Enhanced Dark Mode Background */
+.hero {
+    background: linear-gradient(135deg, #121212, #1e1e1e, #2a2a3b, #3b3b4b); /* Gradient background */
+    color: #e0e0e0; /* Light off-white text */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.5); /* Soft shadow for depth */
+    position: relative;
+    padding: 0 20px;
+}
+
+.hero h1, .hero p, .hero .btn {
+    position: relative;
+    z-index: 2; /* Bring text above the background */
+}
+
+.hero h1 {
+    font-size: 4.5em;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 20px rgba(0, 0, 0, 0.7); /* Soft glow effect for readability */
+}
+
+.hero p {
+    font-size: 1.8em;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.7); /* Subtle shadow for contrast */
+}
+
+
+/* Button Styles */
+.hero .btn {
+    padding: 16px 36px;
+    background: #ff6347; /* Orange color for the button */
+    color: #ffffff; /* White text color for contrast */
+    text-decoration: none;
+    font-size: 1.3em;
+    border-radius: 8px;
+    transition: transform 0.3s, background 0.3s, box-shadow 0.3s ease-in-out;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7); /* Subtle shadow for depth */
+    border: 2px solid transparent;
+    position: relative;
+}
+
+/* Button Hover Effect - Slightly Lighter Orange */
+.hero .btn:hover {
+    background: #ff7f50; /* Lighter orange for hover effect */
+    color: #ffffff; /* Keep text white for contrast */
+    transform: scale(1.05); /* Slightly enlarge the button */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8); /* Darker shadow on hover for emphasis */
+    border-color: #ff6347; /* Border color matching the original orange */
+}
+
+/* Button Active Effect - Slightly Darker Orange */
+.hero .btn:active {
+    background: #e55347; /* Slightly darker orange when clicked */
+    box-shadow: 0 0 15px rgba(255, 69, 0, 0.5); /* Subtle orange glow when clicked */
+    transform: scale(1.03); /* Slight shrink to give a pressed feel */
+}
+
+/* Button Focus Effect - Slightly Lighter Orange Glow */
+.hero .btn:focus {
+    outline: none;
+    background: #ff7f50; /* Lighter orange for focus state */
+    box-shadow: 0 0 10px 4px rgba(255, 99, 71, 0.7); /* Focus glow with orange */
+}
+
+
+
+
+/* Navigation Bar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 1);
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    z-index: 1000;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    font-size: 1.2em;
+}
+
+.navbar a:hover {
+    background-color: #555;
+    border-radius: 5px;
+}
+
+
+
+
+/* Portfolio Section */
+
+.gallery {
+    
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-auto-rows: 200px;
+    gap: 20px;
+    padding: 0 5%; /* Default padding */
+}
+
+@media (min-width: 768px) {
+    .gallery {
+        padding: 0 8%; /* Slightly more padding for larger screens */
+    }
+}
+
+@media (min-width: 1024px) {
+    .gallery {
+        padding: 0 10%; /* Even more padding for extra large screens */
+    }
+}
+
+
+.gallery figure {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.gallery figure.vertical {
+    grid-row: span 2; /* Makes vertical images take up twice the height */
+}
+
+.gallery figure.horizontal {
+    grid-row: span 1;
+}
+
+.gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+    border-radius: 8px;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+.gallery figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 10px;
+    transform: translateY(100%);
+    transition: transform 0.3s;
+}
+
+.gallery figure:hover figcaption {
+    transform: translateY(0);
+}
+
+/* Contact Section */
+.hover-link {
+        color: #333;
+        text-decoration: none;
+        transition: color 0.3s, text-decoration 0.3s;
+    }
+    .hover-link:hover {
+        color: #0073e6; /* Highlight color */
+        text-decoration: underline;
+    }
+
+#contact input, #contact textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#contact button {
+    padding: 10px 20px;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#contact button:hover {
+    background: #555;
+}
+
+/* Footer Styling */
+footer {
+    background-color: #333;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.social-links a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+    #about, #portfolio, #contact {
+        padding: 30px 10px;
+    }
+    .navbar a {
+        font-size: 1em;
+        padding: 8px 15px;
+    }
+    .hero h1 {
+        font-size: 2.5em;
+    }
+    .hero p {
+        font-size: 1.2em;
+    }
+    .hero .btn {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2em;
+    }
+    .hero p {
+        font-size: 1em;
+    }
+    .hero .btn {
+        padding: 8px 16px;
+        font-size: 0.9em;
+    }
+    .gallery {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    #about h2, #portfolio h2, #contact h2 {
+        font-size: 1.5em;
+    }
+    .navbar {
+        padding: 8px 15px;
+    }
+    .navbar a {
+        font-size: 1em;
+    }
+}
+
+/* Button to scroll up */
+.up-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #5a5959;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.up-btn:hover {
+    background-color: #555;
+}
+
+</style>
+</head>
+
+<body>
+<!-- Navigation Bar -->
+<div class="navbar">
+    <a href="#about">About</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+</div>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Will Clicks Photos</h1>
+    <p>Capturing the beauty of people, animals, cars, and planes</p>
+    <a href="#portfolio" class="btn">View Portfolio</a>
+</section>
+
+<!-- About Section -->
+<section id="about" style="background: #2e2e2e; color: #f4f4f4; padding: 60px 20px; text-align: center; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);">
+    <h2 style="color: #fff; font-size: 2.8em; margin-bottom: 30px; font-family: 'Georgia', serif;">About Me</h2>
+    <p style="color: #ddd; font-size: 1.4em; line-height: 1.8; margin-bottom: 30px; max-width: 800px; margin-left: auto; margin-right: auto; padding: 0 15px;">
+        I'm a photographer with a passion for capturing unique moments, from portraits of people to the motion of planes in flight. With over a year of experience, I bring an eye for detail and creativity to every shot.
+    </p>
+</section>
+
+
+
+<!-- Portfolio Section -->
+<section id="portfolio" style="padding: 50px 20px; background-color: #212121;">
+    <h2 style="color: #fff; font-size: 2.8em; text-align: center; margin-bottom: 40px;">Portfolio</h2>
+    <div class="gallery">
+        <figure class="horizontal">
+            <a href="images/DSC05861.jpg" data-lightbox="portfolio" data-title="Sunrise F-18 Super Hornet">
+                <img src="images/DSC05861.jpg" alt="Sunrise F-18 Super Hornet" class="portfolio-img">
+            </a>
+            <figcaption>Sunrise F-18 Super Hornet</figcaption>
+        </figure>
+       
+        <figure class="vertical">
+            <a href="images/DSC06293.jpg" data-lightbox="portfolio" data-title="American Flag parachute">
+                <img src="images/DSC06293.jpg" alt="American Flag parachute" class="portfolio-img">
+            </a>
+            <figcaption>American Flag parachute</figcaption>
+        </figure>
+       
+        <figure class="horizontal">
+            <a href="images/ORG_DSC00586.jpg" data-lightbox="portfolio" data-title="BMW 3 Series (E46)">
+                <img src="images/ORG_DSC00586.jpg" alt="BMW 3 Series (E46)" class="portfolio-img">
+            </a>
+            <figcaption>BMW 3 Series (E46)</figcaption>
+        </figure>
+        
+        <figure class="vertical">
+            <a href="images/DSC06821.jpg" data-lightbox="portfolio" data-title="F-18 Super Hornet">
+                <img src="images/DSC06821.jpg" alt="F-18 Super Hornet" class="portfolio-img">
+            </a>
+            <figcaption>F-18 Super Hornet</figcaption>
+        </figure>
+       
+        <figure class="vertical">
+            <a href="images/DSC06993.jpg" data-lightbox="portfolio" data-title="Party Pete gazing into the distance">
+                <img src="images/DSC06993.jpg" alt="Party Pete gazing into the distance" class="portfolio-img">
+            </a>
+            <figcaption>Party Pete gazing into the distance</figcaption>
+        </figure>
+
+        <figure class="horizontal">
+            <a href="images/ORG_DSC00408.jpg" data-lightbox="portfolio" data-title="Drifting Nissan Silvia S13">
+                <img src="images/ORG_DSC00408.jpg" alt="Drifting Nissan Silvia S13" class="portfolio-img">
+            </a>
+            <figcaption>Drifting Nissan Silvia S13</figcaption>
+        </figure>
+        
+        <figure class="horizontal">
+            <a href="images/DSC06501.jpg" data-lightbox="portfolio" data-title="F-18 Super Hornet & Vought F4U Corsair">
+                <img src="images/DSC06501.jpg" alt="F-18 Super Hornet & Vought F4U Corsair" class="portfolio-img">
+            </a>
+            <figcaption>F-18 Super Hornet & Vought F4U Corsair</figcaption>
+        </figure>
+       
+        <figure class="vertical">
+            <a href="images/meow.jpg" data-lightbox="portfolio" data-title="Orange cat hunting in a grassy field">
+                <img src="images/meow.jpg" alt="Orange cat hunting in a grassy field" class="portfolio-img">
+            </a>
+            <figcaption>Orange cat hunting in a grassy field</figcaption>
+        </figure>
+
+        <figure class="horizontal">
+            <a href="images/ORG_DSC00393.jpg" data-lightbox="portfolio" data-title="Collete Davis Barbie 350z">
+                <img src="images/ORG_DSC00393.jpg" alt="Collete Davis Barbie 350z" class="portfolio-img">
+            </a>
+            <figcaption>Collete Davis Barbie 350z</figcaption>
+        </figure>
+    </div>
+</section>
+
+<!-- Lightbox and ScrollReveal Scripts -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox-plus-jquery.min.js"></script>
+<script src="https://unpkg.com/scrollreveal"></script>
+
+<!-- Contact Section -->
+<section id="contact" style="padding: 60px 20px; background-color: #2e2e2e; text-align: center;">
+    <h2 style="color: #f4f4f4; font-size: 2.8em; margin-bottom: 30px;">Contact Me</h2>
+    <p style="color: #ccc; margin-bottom: 40px; font-size: 1.2em; line-height: 1.6; max-width: 800px; margin-left: auto; margin-right: auto;">
+        If you're interested in my photography services or have any questions, feel free to reach out via email, phone, or social media!
+    </p>
+    
+    <div style="display: flex; justify-content: center; flex-wrap: wrap;">
+        <div style="background-color: #444; padding: 30px; border-radius: 8px; max-width: 500px; text-align: left; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);">
+            <h3 style="color: #f4f4f4; font-size: 2em; margin-bottom: 15px;">Get in Touch</h3>
+            <p><strong style="color: #f4f4f4;">Email:</strong> <a href="mailto:wrmcdonell@gmail.com" class="hover-link" style="color: #ff6347;">wrmcdonell@gmail.com</a></p>
+            <p><strong style="color: #f4f4f4;">Phone:</strong> <a href="tel:+14704246916" class="hover-link" style="color: #ff6347;">+1 (470) 424-6916</a></p>
+            <p><strong style="color: #f4f4f4;">Follow Me:</strong></p>
+            <div style="display: flex; gap: 15px; margin-top: 5px; font-size: 1.1em;">
+                <a href="https://www.instagram.com/wi11crafty/?hl=en" target="_blank" class="hover-link" style="color: #ff6347;">Instagram</a>
+                <a href="https://www.facebook.com/profile.php?id=61568409569169" target="_blank" class="hover-link" style="color: #ff6347;">Facebook</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<style>
+    .hover-link {
+        color: #333;
+        text-decoration: none;
+        transition: color 0.3s, text-decoration 0.3s;
+    }
+    .hover-link:hover {
+        color: #f4f4f4; /* Change to a highlight color */
+        text-decoration: underline;
+    }
+</style>
+
+
+
+<!-- Footer -->
+<footer style="background-color: #333; color: white; padding: 40px 20px; text-align: center; font-family: Arial, sans-serif;">
+    <p style="margin-bottom: 20px; font-size: 1.3em; font-weight: 400;">&copy; 2024 Will Clicks Photos. All rights reserved.</p>
+    
+    <!-- Social Media Links -->
+    <div class="social-links" style="margin-top: 20px;">
+        <a href="https://www.instagram.com/wi11crafty/?hl=en" target="_blank" aria-label="Instagram" class="social-link">
+            Instagram
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61568409569169" target="_blank" aria-label="Facebook" class="social-link">
+            Facebook
+        </a>
+    </div>
+</footer>
+
+<!-- CSS for Hover Effects -->
+<style>
+    .social-link {
+        color: white;
+        font-size: 1.5em;
+        margin: 0 15px;
+        text-decoration: none;
+        transition: color 0.3s, transform 0.3s;
+    }
+
+    .social-link:hover {
+        color: #ff6347; /* Light red color on hover */
+        transform: scale(1.1); /* Slightly enlarge the text on hover */
+    }
+</style>
+
+
+
+
+<!-- Scroll to Top Button -->
+<button class="up-btn" onclick="scrollToTop()">↑</button>
+
+<script>
+// Scroll to Top Button Visibility and Functionality
+window.onscroll = function() {
+    var button = document.querySelector('.up-btn');
+    if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+        button.style.display = 'block';
+    } else {
+        button.style.display = 'none';
+    }
+};
+
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
